@@ -3,9 +3,10 @@
   "version": "1.0.0",
   "scripts": {
     "ng": "ng",
-    "start": "ng serve",
     "build": "ng build",
+  "start": "ng serve",
     "watch": "ng build --watch --configuration development"
+    
   },
   "private": true,
   "dependencies": {
@@ -30,4 +31,5 @@
     "@types/node": "^20.0.0",
     "typescript": "~5.4.0"
   }
+
 }
