@@ -1,0 +1,20 @@
+<div class="repos-section">
+  <div class="repos-header">
+    <h2 class="repos-title">Popular repositories</h2>
+    <a href="#" class="customize-link">Customize your pins</a>
+  </div>
+  <div class="repos-grid">
+    <a *ngFor="let repo of repos" href="#" class="repo-card">
+      <div class="repo-card-header">
+        <span class="repo-name">{{ repo.name }}</span>
+        <span class="repo-badge" *ngIf="repo.isPublic">Public</span>
+      </div>
+      <p class="repo-fork" *ngIf="repo.forkInfo">{{ repo.forkInfo }}</p>
+      <p class="repo-desc" *ngIf="repo.description">{{ repo.description }}</p>
+      <div class="repo-footer" *ngIf="repo.language">
+        <span class="repo-lang-dot" [style.background]="repo.languageColor || '#ccc'"></span>
+        <span class="repo-lang">{{ repo.language }}</span>
+      </div>
+    </a>
+  </div>
+</div>

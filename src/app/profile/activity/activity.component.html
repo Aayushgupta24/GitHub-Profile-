@@ -1,0 +1,43 @@
+<div class="activity-section">
+  <h3 class="activity-title">Contributed to {{ activityRepos[0] }}, {{ activityRepos[1] }}, {{ activityRepos[2] }} and {{ activityRepos[3] }}</h3>
+  <div class="code-review-wrap">
+    <div class="code-review-chart">
+      <svg viewBox="0 0 36 36" class="circular-chart">
+        <circle class="circle-bg" cx="18" cy="18" r="15.9155"></circle>
+
+        <circle class="circle commits"
+          cx="18"
+          cy="18"
+          r="15.9155"
+          [attr.stroke-dasharray]="codeReview.commits + ' ' + (100 - codeReview.commits)"
+          [attr.stroke-dashoffset]="25 - codeReview.commits"
+          transform="rotate(-90 18 18)"></circle>
+
+        <circle class="circle prs"
+          cx="18"
+          cy="18"
+          r="15.9155"
+          [attr.stroke-dasharray]="codeReview.pullRequests + ' ' + (100 - codeReview.pullRequests)"
+          [attr.stroke-dashoffset]="25 - codeReview.pullRequests"
+          transform="rotate(-90 18 18)"></circle>
+      </svg>
+    </div>
+    <div class="code-review-legend">
+      <span class="legend-item"><strong>{{ codeReview.commits }}%</strong> Commits</span>
+      <span class="legend-item"><strong>{{ codeReview.pullRequests }}%</strong> Pull requests</span>
+      <span class="legend-item">Issues</span>
+    </div>
+  </div>
+</div>
+
+<div class="contribution-activity-section">
+  <h3 class="activity-title">{{ contributionActivity.month }}</h3>
+  <p class="activity-text">Created {{ contributionActivity.commits }} commits in {{ contributionActivity.repos }} repositories</p>
+  <p class="activity-text">Opened {{ contributionActivity.pullRequests }} pull requests in {{ contributionActivity.reposWithPRs.length }} repositories</p>
+  <ul class="pr-list">
+    <li *ngFor="let pr of contributionActivity.reposWithPRs">
+      {{ pr.name }} <span *ngIf="pr.merged">{{ pr.merged }} merged</span><span *ngIf="pr.open"> {{ pr.open }} open</span>
+    </li>
+  </ul>
+  <button type="button" class="show-more-btn">Show more activity</button>
+</div>

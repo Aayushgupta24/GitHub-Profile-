@@ -1,0 +1,52 @@
+<div class="profile-layout">
+  <app-header
+    [username]="user()?.login ?? 'shreeramk'"
+    [avatarUrl]="user()?.avatar_url ?? null"
+  ></app-header>
+  <div class="profile-body">
+    <app-sidebar [user]="user()" [loading]="userLoading()"></app-sidebar>
+    <main class="profile-main">
+      <ng-container [ngSwitch]="activeTab()">
+        <div *ngSwitchCase="'overview'" class="tab-content overview-content">
+          <app-popular-repos [repos]="repos"></app-popular-repos>
+          <app-contribution-heatmap
+            [calendar]="calendar()"
+            [loading]="calendarLoading()"
+          ></app-contribution-heatmap>
+          <app-activity></app-activity>
+        </div>
+        <div *ngSwitchCase="'repositories'" class="tab-content empty-tab">
+          <p class="empty-message">Repositories — no content (tabs working as required).</p>
+        </div>
+        <div *ngSwitchCase="'projects'" class="tab-content empty-tab">
+          <p class="empty-message">Projects — no content (tabs working as required).</p>
+        </div>
+        <div *ngSwitchCase="'packages'" class="tab-content empty-tab">
+          <p class="empty-message">Packages — no content (tabs working as required).</p>
+        </div>
+        <div *ngSwitchDefault class="tab-content overview-content">
+          <app-popular-repos [repos]="repos"></app-popular-repos>
+          <app-contribution-heatmap
+            [calendar]="calendar()"
+            [loading]="calendarLoading()"
+          ></app-contribution-heatmap>
+          <app-activity></app-activity>
+        </div>
+      </ng-container>
+    </main>
+  </div>
+  <footer class="profile-footer">
+    <div class="footer-inner">
+      <span>© {{ currentYear }} GitHub, Inc.</span>
+      <a href="#">Terms</a>
+      <a href="#">Privacy</a>
+      <a href="#">Security</a>
+      <a href="#">Status</a>
+      <a href="#">Community</a>
+      <a href="#">Docs</a>
+      <a href="#">Contact</a>
+      <a href="#">Manage cookies</a>
+      <a href="#">Do not share my personal information</a>
+    </div>
+  </footer>
+</div>

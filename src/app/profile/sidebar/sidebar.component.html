@@ -1,0 +1,56 @@
+<aside class="sidebar">
+  <div *ngIf="loading" class="sidebar-loading">
+    <div class="skeleton avatar-skeleton"></div>
+    <div class="skeleton line-skeleton" style="width: 60%;"></div>
+    <div class="skeleton line-skeleton" style="width: 40%;"></div>
+  </div>
+  <ng-container *ngIf="!loading && user">
+    <div class="profile-avatar-wrap">
+      <img [src]="user.avatar_url" [alt]="user.login" class="profile-avatar" width="260" height="260" />
+      <div class="profile-status">IT NEVER GETS EASIER YOU JUST GET BETTER.</div>
+    </div>
+    <h1 class="profile-name">{{ displayName }}</h1>
+    <p class="profile-username">{{ user.login }}</p>
+    <p class="profile-bio">{{ bio }}</p>
+    <button type="button" class="btn-edit">Edit profile</button>
+    <div class="profile-meta">
+      <span><strong>{{ user.followers }}</strong> followers</span>
+      <span><strong>{{ user.following }}</strong> following</span>
+    </div>
+    <div class="profile-details">
+      <p *ngIf="user.company" class="detail-row">
+        <span class="detail-icon">🏢</span>
+        <span>{{ user.company }}</span>
+      </p>
+      <p *ngIf="user.location" class="detail-row">
+        <span class="detail-icon">📍</span>
+        <span>{{ user.location }}</span>
+      </p>
+      <p *ngIf="user.email" class="detail-row">
+        <span class="detail-icon">✉️</span>
+        <a [href]="'mailto:' + user.email">{{ user.email }}</a>
+      </p>
+      <p *ngIf="user.blog" class="detail-row">
+        <span class="detail-icon">🔗</span>
+        <a [href]="user.blog" target="_blank" rel="noopener">{{ user.blog }}</a>
+      </p>
+      <p *ngIf="user.twitter_username" class="detail-row">
+        <span class="detail-icon">𝕏</span>
+        <a [href]="'https://twitter.com/' + user.twitter_username" target="_blank" rel="noopener"><span>&#64;</span>{{ user.twitter_username }}</a>
+      </p>
+    </div>
+    <section class="sidebar-section">
+      <h3 class="section-title">Achievements</h3>
+      <div class="achievements">
+        <span class="achievement-badge" title="Achievement">🏆</span>
+        <span class="achievement-badge" title="Achievement">⭐</span>
+      </div>
+    </section>
+    <section class="sidebar-section">
+      <h3 class="section-title">Organizations</h3>
+      <div class="organizations">
+        <div class="org-avatar" title="UptimeAI">U</div>
+      </div>
+    </section>
+  </ng-container>
+</aside>
