@@ -12,6 +12,9 @@
           <app-contribution-heatmap
             [calendar]="calendar()"
             [loading]="calendarLoading()"
+            [years]="contributionYears()"
+            [selectedYear]="selectedContributionYear()"
+            (selectedYearChange)="onContributionYearChange($event)"
           ></app-contribution-heatmap>
           <app-activity></app-activity>
         </div>
@@ -29,6 +32,9 @@
           <app-contribution-heatmap
             [calendar]="calendar()"
             [loading]="calendarLoading()"
+            [years]="contributionYears()"
+            [selectedYear]="selectedContributionYear()"
+            (selectedYearChange)="onContributionYearChange($event)"
           ></app-contribution-heatmap>
           <app-activity></app-activity>
         </div>

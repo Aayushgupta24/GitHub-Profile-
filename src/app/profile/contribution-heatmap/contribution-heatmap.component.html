@@ -1,32 +1,80 @@
 <div class="contribution-section">
   <div class="contribution-header">
     <h2 class="contribution-title">
-      <span *ngIf="!loading">{{ totalContributions | number }} contributions in the last year</span>
+      <span *ngIf="!loading">{{ totalContributions | number }} contributions in {{ selectedYear }}</span>
       <span *ngIf="loading">Loading contributions...</span>
     </h2>
     <div class="contribution-actions">
-      <select class="contribution-settings" aria-label="Contribution settings">
-        <option>Contribution settings</option>
-      </select>
+      <button type="button" class="contribution-settings" aria-label="Contribution settings">
+        Contribution settings
+        <span class="settings-caret">▾</span>
+      </button>
     </div>
   </div>
-  <div *ngIf="loading" class="heatmap-loading">
-    <div class="heatmap-skeleton"></div>
-  </div>
-  <div *ngIf="!loading && chartOption" class="heatmap-wrap">
-    <div class="heatmap-chart" echarts [options]="chartOption" [merge]="chartOption"></div>
-    <div class="heatmap-legend">
-      <span class="legend-label">Less</span>
-      <span class="legend-dot" style="background: #ebedf0;"></span>
-      <span class="legend-dot" style="background: #9be9a8;"></span>
-      <span class="legend-dot" style="background: #40c463;"></span>
-      <span class="legend-dot" style="background: #30a14e;"></span>
-      <span class="legend-dot" style="background: #216e39;"></span>
-      <span class="legend-label">More</span>
+  <div class="heatmap-body">
+    <div *ngIf="loading" class="heatmap-loading">
+      <div class="heatmap-skeleton"></div>
     </div>
-    <a href="https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-github-profile/managing-your-profile-readme/why-are-my-contributions-not-showing-up-on-my-profile" target="_blank" rel="noopener" class="learn-link">Learn how we count contributions.</a>
-  </div>
-  <div *ngIf="!loading && !chartOption" class="heatmap-empty">
-    No contribution data available. GitHub GraphQL may require authentication for contribution calendar.
+    <div *ngIf="!loading && gridDays.length" class="heatmap-wrap">
+      <div class="month-row" [style.gridTemplateColumns]="'28px repeat(' + weekCount + ', 1fr)'">
+        <span class="month-spacer"></span>
+        <span
+          *ngFor="let month of monthLabels"
+          class="month-label"
+          [style.gridColumn]="(month.weekIndex + 2) + ' / span 1'"
+        >
+          {{ month.label }}
+        </span>
+      </div>
+      <div class="heatmap-grid" [style.gridTemplateColumns]="'28px repeat(' + weekCount + ', 1fr)'">
+        <div class="day-label" style="grid-row: 2; grid-column: 1;">Mon</div>
+        <div class="day-label" style="grid-row: 4; grid-column: 1;">Wed</div>
+        <div class="day-label" style="grid-row: 6; grid-column: 1;">Fri</div>
+        <ng-container *ngFor="let cell of gridDays">
+          <div
+            class="heatmap-cell"
+            [class.l1]="cell.level === 1"
+            [class.l2]="cell.level === 2"
+            [class.l3]="cell.level === 3"
+            [class.l4]="cell.level === 4"
+            [class.outside]="cell.isOutside"
+            [style.gridColumn]="(cell.weekIndex + 2)"
+            [style.gridRow]="(cell.dayIndex + 1)"
+            [attr.title]="cell.tooltip"
+          ></div>
+        </ng-container>
+      </div>
+      <div class="heatmap-footer">
+        <a
+          href="https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-github-profile/managing-your-profile-readme/why-are-my-contributions-not-showing-up-on-my-profile"
+          target="_blank"
+          rel="noopener"
+          class="learn-link"
+        >Learn how we count contributions.</a>
+        <div class="heatmap-legend">
+          <span class="legend-label">Less</span>
+          <span class="legend-dot"></span>
+          <span class="legend-dot l1"></span>
+          <span class="legend-dot l2"></span>
+          <span class="legend-dot l3"></span>
+          <span class="legend-dot l4"></span>
+          <span class="legend-label">More</span>
+        </div>
+      </div>
+    </div>
+    <div *ngIf="!loading && !gridDays.length" class="heatmap-empty">
+      No contribution data available. GitHub GraphQL may require authentication for contribution calendar.
+    </div>
+    <aside class="heatmap-years" *ngIf="!loading && years.length">
+      <button
+        type="button"
+        *ngFor="let year of years"
+        class="year-pill"
+        [class.active]="year === selectedYear"
+        (click)="onSelectYear(year)"
+      >
+        {{ year }}
+      </button>
+    </aside>
   </div>
 </div>

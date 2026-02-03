@@ -39,6 +39,8 @@ export class ProfileComponent implements OnInit {
 
   user = signal<GitHubUser | null>(null);
   calendar = signal<ContributionCalendar | null>(null);
+  contributionYears = signal<number[]>([]);
+  selectedContributionYear = signal(new Date().getFullYear());
   userLoading = signal(true);
   calendarLoading = signal(true);
 
@@ -77,35 +79,50 @@ export class ProfileComponent implements OnInit {
 
   private loadContributions(): void {
     this.calendarLoading.set(true);
-    const now = new Date();
-    const to = now.toISOString();
-    const from = new Date(now.getFullYear() - 1, now.getMonth(), now.getDate()).toISOString();
+    const currentYear = new Date().getFullYear();
+    const years = [currentYear, currentYear - 1, currentYear - 2, currentYear - 3, currentYear - 4];
+    this.contributionYears.set(years);
+    this.selectedContributionYear.set(years[0]);
+    this.fetchContributionYear(years[0]);
+  }
+
+  onContributionYearChange(year: number): void {
+    this.selectedContributionYear.set(year);
+    this.fetchContributionYear(year);
+  }
+
+  private fetchContributionYear(year: number): void {
+    this.calendarLoading.set(true);
+    const from = new Date(year, 0, 1).toISOString();
+    const to = new Date(year, 11, 31, 23, 59, 59, 999).toISOString();
     this.github.getContributionCalendar(DEFAULT_USER, from, to).subscribe((cal) => {
       if (cal) {
         this.calendar.set(cal);
       } else {
-        this.calendar.set(this.getMockCalendar());
+        this.calendar.set(this.getMockCalendar(year));
       }
       this.calendarLoading.set(false);
     });
   }
 
-  private getMockCalendar(): ContributionCalendar {
+  private getMockCalendar(year = new Date().getFullYear()): ContributionCalendar {
     const weeks: { contributionDays: { contributionCount: number; date: string; weekday: number }[] }[] = [];
-    const start = new Date();
-    start.setFullYear(start.getFullYear() - 1);
-    for (let w = 0; w < 53; w++) {
+    const start = new Date(year, 0, 1);
+    const end = new Date(year, 11, 31);
+    const startOfWeek = new Date(start);
+    startOfWeek.setDate(startOfWeek.getDate() - startOfWeek.getDay());
+    const totalDays = Math.ceil((end.getTime() - startOfWeek.getTime()) / (24 * 60 * 60 * 1000)) + 1;
+    const totalWeeks = Math.ceil(totalDays / 7);
+    for (let w = 0; w < totalWeeks; w++) {
       const days: { contributionCount: number; date: string; weekday: number }[] = [];
       for (let d = 0; d < 7; d++) {
-        const date = new Date(start);
-        date.setDate(start.getDate() + w * 7 + d);
-        if (date <= new Date()) {
-          days.push({
-            date: date.toISOString().slice(0, 10),
-            weekday: date.getDay(),
-            contributionCount: Math.floor(Math.random() * 12),
-          });
-        }
+        const date = new Date(startOfWeek);
+        date.setDate(startOfWeek.getDate() + w * 7 + d);
+        days.push({
+          date: date.toISOString().slice(0, 10),
+          weekday: date.getDay(),
+          contributionCount: date >= start && date <= end ? Math.floor(Math.random() * 12) : 0,
+        });
       }
       if (days.length) weeks.push({ contributionDays: days });
     }
